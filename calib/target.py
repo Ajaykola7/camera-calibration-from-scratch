@@ -1,8 +1,14 @@
 """A chessboard target, the views of it, and a renderer that includes lens distortion."""
-import cv2
-import numpy as np
+import os
 
-from .model import Camera, rodrigues, rotation_vector
+# OpenCV's corner finder can hand part of its work to the GPU through OpenCL, and that path crashes on some Macs.
+# The images here are small, so it is switched off before OpenCV first uses it. Set the variable yourself to override.
+os.environ.setdefault("OPENCV_OPENCL_DEVICE", "disabled")
+
+import cv2  # noqa: E402
+import numpy as np  # noqa: E402
+
+from .model import Camera, rodrigues, rotation_vector  # noqa: E402
 
 COLS, ROWS, SQUARE = 9, 6, 25.0        # inner corners and square size in mm
 SIZE = (1280, 960)
