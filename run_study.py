@@ -87,7 +87,7 @@ def figure(path, ours, by_views, by_tilt):
         a.set_xlabel(label)
         a.legend(frameon=False)
     fig.tight_layout()
-    fig.savefig(path, dpi=110)
+    fig.savefig(path, dpi=110, metadata={"Software": None})
 
 
 def main():
